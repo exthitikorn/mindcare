@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="th"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MindCare – Mobile App & Staff Web App</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/tokens.css">
+<link rel="stylesheet" href="assets/css/main.css"></head><body>
+<div id="land" aria-label="เลือกแพลตฟอร์ม">
+  <div class=lg style="width:169px;height:90px;"></div>
+  
+  <div class="cards">
+    <button class="big" type="button" onclick="openApp('staff')"><i aria-hidden="true">💻</i><b>Web Application</b><span>สำหรับบุคลากร นักจิตวิทยา ตารางนัด ผู้รับบริการ แบบประเมิน และรายงาน</span><u>เข้าสู่ระบบบุคลากร →</u></button>
+    <button class="big" type="button" onclick="openApp('admin')"><i aria-hidden="true">🛡️</i><b>Admin Web</b><span>สำหรับผู้ดูแลระบบ บัญชีผู้ใช้งาน บทบาทและสิทธิ์ คลังเนื้อหา และ Audit Log</span><u>เข้าสู่ระบบผู้ดูแล →</u></button>
+    <button class="big" type="button" onclick="openMob()"><i aria-hidden="true">📱</i><b>Mobile Application</b><span>สำหรับผู้รับบริการ จองนัด ปรึกษาออนไลน์ บันทึกอารมณ์ และแผนดูแลตนเอง</span><u>เปิดแอปมือถือ →</u></button>
+  </div>
+</div>
+<div id="mob" style="display:none;position:fixed;inset:0;background:#dfe9ee;flex-direction:column;z-index:20"><div style="padding:8px 14px;background:#fff;border-bottom:1px solid var(--bd);display:flex;align-items:center;gap:10px"><button class="b o s" onclick="closeMob()">← หน้าเลือกแพลตฟอร์ม</button><span class=m>Mobile Application (ผู้รับบริการ)</span></div><iframe id="mf" title="ตัวอย่างแอปมือถือ MindCare สำหรับผู้รับบริการ" style="flex:1;width:min(430px,100%);margin:0 auto;border:0;background:#fff"></iframe></div>
+
+<div id="app"></div><div id="toast"></div>
+<footer class="site-footer">© 2026 MindCare Mental Wellness Clinic · Demo Website</footer>
+<script src="assets/js/demo-data.js"></script><script src="assets/js/main.js"></script><script src="assets/js/icons.js"></script></body></html>
+

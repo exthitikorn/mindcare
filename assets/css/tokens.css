@@ -1,0 +1,93 @@
+/* MindCare design tokens: shared by staff and mobile experiences. */
+:root {
+  color-scheme: light;
+
+  /* Brand and semantic colors */
+  --color-brand-50: #e4f7fa;
+  --color-brand-100: #c9eff4;
+  --color-brand-500: #06a9c9;
+  --color-brand-600: #0891a6;
+  --color-brand-700: #087b8d;
+  --color-text: #1f2a37;
+  --color-text-muted: #667485;
+  --color-border: #e1e8ee;
+  --color-surface: #ffffff;
+  --color-canvas: #f6fafb;
+  --color-canvas-mobile: #dfe9ee;
+  --color-success: #15803d;
+  --color-success-bg: #dcfce7;
+  --color-warning: #a16207;
+  --color-warning-bg: #fef3c7;
+  --color-danger: #dc3d45;
+  --color-danger-bg: #fee2e2;
+  --color-info: #0369a1;
+  --color-info-bg: #e0f2fe;
+  --color-accent: #7c3aed;
+  --color-accent-bg: #ede9fe;
+  --color-focus: #0891a6;
+
+  /* Existing short aliases keep the current screens compatible. */
+  --p: var(--color-brand-500);
+  --pd: var(--color-brand-600);
+  --pl: var(--color-brand-50);
+  --tx: var(--color-text);
+  --mt: var(--color-text-muted);
+  --bd: var(--color-border);
+  --g: var(--color-success);
+  --r: var(--color-danger);
+  --o: #d97706;
+  --v: var(--color-accent);
+
+  /* Typography */
+  --font-sans: 'Noto Sans Thai', system-ui, sans-serif;
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-md: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.5rem;
+  --text-display: 1.875rem;
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-bold: 700;
+  --line-body: 1.55;
+
+  /* Spacing, shape and elevation */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --radius-sm: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1rem;
+  --radius-xl: 1.5rem;
+  --radius-pill: 999px;
+  --shadow-card: 0 2px 8px rgb(31 42 55 / 6%);
+  --shadow-raised: 0 6px 20px rgb(31 42 55 / 8%);
+  --shadow-dialog: 0 10px 40px rgb(31 42 55 / 18%);
+  --focus-ring: 0 0 0 3px rgb(8 145 166 / 24%);
+
+  /* Layout */
+  --sidebar-width: 13.125rem;
+  --content-max: 75rem;
+  --mobile-max: 26.875rem;
+}
+
+/* SVG icons follow their surrounding label or illustration size. */
+.mc-icon{display:inline-block;width:1em;height:1em;vertical-align:-.15em;flex-shrink:0}
+
+
+/* Platform selector palette. */
+:root {
+  --platform-staff: #287c80;
+  --platform-staff-hover: #20666a;
+  --platform-staff-tint: #f0f8f7;
+  --platform-admin: #526c88;
+  --platform-admin-hover: #405771;
+  --platform-admin-tint: #f2f5f9;
+  --platform-mobile: #58785d;
+  --platform-mobile-hover: #446049;
+  --platform-mobile-tint: #f3f7f1;
+}
