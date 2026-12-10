@@ -1,0 +1,6 @@
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;font-family:var(--font-sans);color:var(--color-text);background:var(--color-canvas)}
+.logo{background:var(--p);color:#fff;border-radius:50%;width:92px;height:56px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:700;font-size:19px;line-height:1;flex:none}.logo small{font-size:6px;margin-top:2px;font-weight:500}
+.big:focus-visible,button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--p);outline-offset:3px}
+.demo-notice{text-align:center;color:var(--mt);font-size:var(--text-sm);margin:22px auto 0;max-width:720px}

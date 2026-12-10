@@ -1,0 +1,8 @@
+// Rendering and interactions for the clients screen.
+Object.assign(V, {
+  clients(){const f=P.filter(p=>(p[0]+p[1]).includes(S.qs)&&(S.fl=='ทั้งหมด'||p[3].includes(S.fl)));return `<div class="card fl"><div style="flex:2"><label>ค้นหาชื่อหรือรหัสผู้รับบริการ</label><input placeholder="ค้นหาชื่อหรือรหัส" value="${escapeHtml(S.qs)}" oninput="S.qs=this.value;rows()" id=qs></div><div><label>สถานะความเสี่ยง</label><select onchange="S.fl=this.value;rows()">${['ทั้งหมด','ต่ำ','ปานกลาง','สูง'].map(o=>`<option ${S.fl==o?'selected':''}>${o}</option>`).join('')}</select></div><button class="b o" onclick="S.qs='';S.fl='ทั้งหมด';render()">ล้างตัวกรอง</button><button class=b onclick="toast('เพิ่มผู้รับบริการ (เดโม)')">+ เพิ่มผู้รับบริการ</button></div><div class="card wrap"><h2>รายชื่อผู้รับบริการ <span class="m" id=cnt></span></h2><table class=tb><thead><tr><th>ผู้รับบริการ<th>เข้ารับบริการล่าสุด<th>นัดหมายถัดไป<th>ความเสี่ยง<th>ติดตามผล<th></tr></thead><tbody id=cb></tbody></table></div>`}
+});
+
+function rows(){const f=P.map((p,i)=>[p,i]).filter(([p])=>(p[0]+p[1]).includes(S.qs)&&(S.fl=='ทั้งหมด'||p[3].includes(S.fl)));$('#cnt').textContent='ทั้งหมด '+f.length+' ราย';$('#cb').innerHTML=f.map(([p,i])=>`<tr><td><div class=row>${av(p[2])}<div><b>${escapeHtml(p[0])}</b><div class=m>${p[1]}</div></div></div><td>${p[5]}<td>${p[6]}<td>${tag(p[4],'ความเสี่ยง'+p[3]=='ความเสี่ยงยังไม่ประเมิน'?'ยังไม่ประเมิน':(p[3]=='ยังไม่ประเมิน'?'ยังไม่ประเมิน':'ความเสี่ยง'+p[3]))}<td>${p[7]}<td><button class="b o s" onclick="go('detail',${i})">ดูข้อมูล</button></tr>`).join('')}
+
+function afterRender() { rows(); }
