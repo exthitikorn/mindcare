@@ -4,7 +4,7 @@ function runDeviceCheck() {
   render();
 }
 
-function enterWaitRoom() {
+function enterCallRoom() {
   const appointment = cur();
   if (!appointment || appointment.m !== 'online') {
     toast('ไม่พบนัดหมายออนไลน์');
@@ -15,11 +15,15 @@ function enterWaitRoom() {
     go('device');
     return;
   }
-  go('wait');
+  startCall();
 }
 
 function exitWaitRoom() {
   go('detail', 1);
+}
+
+function enterWaitRoom() {
+  enterCallRoom();
 }
 
 function openMobileNotification(screen) {
@@ -36,7 +40,7 @@ function openMobileNotification(screen) {
   }
   if (screen === 'wait') {
     S.cur = 1;
-    enterWaitRoom();
+    enterCallRoom();
     return;
   }
   go(screen);

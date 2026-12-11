@@ -288,6 +288,6 @@ const lucideSpriteIds=new Set([...fs.readFileSync('assets/icons/lucide/sprite.sv
   }
   assert.equal(errors.length,0,errors.join('\n'));
   assert.equal(accessibility.length,0,'Fields without accessible names: '+JSON.stringify(accessibility));
-  console.log('PASS: Chrome login/OTP, validation, Walk-in, duplicate prevention, escaped names, terminal status, persistence, 19 entry points, 20 mobile screens and mobile login width.');
+  console.log('PASS: Chrome login/OTP, validation, Walk-in, duplicate prevention, escaped names, terminal status, persistence, 17 entry points, 20 mobile screens and mobile login width.');
   ws.close();
 })().catch(error=>{console.error(error);process.exit(1)});

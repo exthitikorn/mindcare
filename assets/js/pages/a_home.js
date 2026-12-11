@@ -1,4 +1,23 @@
-// Rendering and interactions for the a_home screen.
+// Admin overview. Page actions use the shared navigation and demo state.
 Object.assign(V, {
-  a_home(){const pend=S.C.filter(c=>c[3]=='รอตรวจสอบ').length,sus=S.U.filter(u=>u[5]!='ใช้งาน').length;return `<div class="g g4">${[['👥','ผู้ใช้งานทั้งหมด',S.U.length,'a_users'],['🚫','บัญชีที่ถูกระงับ',sus,'a_users'],['🛡️','บทบาทในระบบ',4,'a_roles'],['📁','เนื้อหารอตรวจสอบ',pend,'a_content']].map(k=>`<div class="card kpi" onclick="go('${k[3]}')"><div class=row><div class=av>${k[0]}</div><div><div class=m>${k[1]}</div><b>${k[2]}</b></div></div></div>`).join('')}</div><div class="g g2"><div class=card><h2>📋 กิจกรรมล่าสุด</h2>${S.AU.slice(0,5).map(a=>`<div class=tl><b style="width:110px;font-size:var(--text-xs)">${a[0].slice(-8)}</b><div class=f1><b>${a[1]}</b><div class=m>${a[3]}</div></div>${tag(a[5]=='ok'?'ok':'rd',a[5]=='ok'?'สำเร็จ':'ล้มเหลว')}</div>`).join('')}<button class="b o s" style="margin-top:10px" onclick="go('a_audit')">ดู Audit Log ทั้งหมด →</button></div><div class=card><h2>ทางลัด</h2><div class="g" style="grid-template-columns:1fr 1fr;margin:0">${[['➕','เพิ่มผู้ใช้งาน','a_users'],['🛡️','จัดการสิทธิ์','a_roles'],['📁','ตรวจสอบเนื้อหา','a_content'],['📋','Audit Log','a_audit']].map(s=>`<div class=opt onclick="${s[2]=='a_users'?"S.addU=1;":''}go('${s[2]}')"><i>${s[0]}</i>${s[1]}</div>`).join('')}</div><p class=m style="margin-top:12px">ระบบตัวอย่าง · ยังไม่มี backend และระบบ audit จริง</p></div></div>`}
+  a_home(){
+    const pending=S.C.filter(item=>item[3]==='รอตรวจสอบ').length;
+    const suspended=S.U.filter(user=>user[5]!=='ใช้งาน').length;
+    const active=S.U.length-suspended;
+    const metrics=[
+      ['👥','ผู้ใช้งานทั้งหมด',S.U.length,`${active} บัญชีกำลังใช้งาน`,'a_users'],
+      ['⛔','บัญชีระงับ',suspended,'ตรวจสอบสถานะบัญชี','a_users'],
+      ['🛡️','บทบาทในระบบ',4,'ตรวจสอบสิทธิ์การเข้าถึง','a_roles'],
+      ['📚','เนื้อหารอตรวจ',pending,'รายการที่ต้องดำเนินการ','a_content']
+    ];
+    const shortcuts=[['➕','เพิ่มผู้ใช้งาน','a_users','S.addU=1;'],['🛡️','จัดการสิทธิ์','a_roles',''],['📚','ตรวจเนื้อหา','a_content',''],['📋','เปิด Audit Log','a_audit','']];
+    return `<div class="admin-page">
+      <section class="admin-page-intro"><div><p class="admin-eyebrow">ADMIN CONSOLE</p><h2>ภาพรวมระบบ</h2><p>ติดตามบัญชีผู้ใช้งาน เนื้อหา และกิจกรรมสำคัญ</p></div><span class="t gy">ข้อมูลตัวอย่าง</span></section>
+      <section class="admin-metrics" aria-label="สรุปข้อมูลระบบ">${metrics.map(([icon,label,value,caption,screen])=>`<button type="button" class="card admin-metric" onclick="go('${screen}')"><span class="admin-metric-icon" aria-hidden="true">${icon}</span><span class="admin-metric-copy"><span>${label}</span><strong>${value}</strong><small>${caption}</small></span></button>`).join('')}</section>
+      <div class="admin-grid">
+        <section class="card admin-panel"><h2>กิจกรรมล่าสุด</h2><div class="admin-activity">${S.AU.slice(0,5).map(item=>`<article class="admin-activity-row"><time class="admin-activity-time">${escapeHtml(item[0])}</time><div class="admin-activity-copy"><b>${escapeHtml(item[1])}</b><span>${escapeHtml(item[2])} · ${escapeHtml(item[3])}</span></div><span class="admin-status ${item[5]==='ok'?'ok':'rd'}">${item[5]==='ok'?'สำเร็จ':'ล้มเหลว'}</span></article>`).join('')}</div><button type="button" class="b o s" style="margin-top:12px" onclick="go('a_audit')">ดู Audit Log ทั้งหมด →</button></section>
+        <section class="card admin-panel"><h2>ทางลัด</h2><div class="admin-shortcuts">${shortcuts.map(([icon,label,screen,action])=>`<button type="button" class="admin-shortcut" onclick="${action}go('${screen}')"><span aria-hidden="true">${icon}</span><b>${label}</b></button>`).join('')}</div><p class="admin-audit-note" style="margin-top:14px">ระบบนี้เป็นตัวอย่าง การจัดการบัญชี สิทธิ์ และ Audit Log ยังไม่เชื่อมต่อ backend จริง</p></section>
+      </div>
+    </div>`;
+  }
 });

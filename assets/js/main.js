@@ -18,7 +18,6 @@ if (window.MINDCARE_ENTRY) {
     if (S.cl < 0 || S.cl >= P.length) S.cl = 0;
     $('#app').style.display = 'block';
     document.title = (TT[S.scr]?.[0] || document.title.split(' | ')[0]) + ' | MindCare';
-    if (S.role==='staff' && S.staffRole==='counter' && ['note','assess','plan','room'].includes(S.scr)) { go('home'); return; }
     render();
   });
 }

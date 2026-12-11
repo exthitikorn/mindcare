@@ -3,10 +3,10 @@ Object.assign(V, {
     const minutes = String(Math.floor(S.sec / 60)).padStart(2, '0');
     const seconds = String(S.sec % 60).padStart(2, '0');
     const messages = S.callMessages || [];
-    return `<h1 class="sr-only">ห้องปรึกษาจำลอง</h1>
+    return `<h1 class="sr-only">ห้องปรึกษา</h1>
       <div class="card tint row call-demo-banner">
         <span aria-hidden="true">ⓘ</span>
-        <b>ห้องปรึกษาจำลอง · ไม่มีการเชื่อมต่อวิดีโอจริง</b>
+        <b>ห้องปรึกษา · ไม่มีการเชื่อมต่อวิดีโอจริง</b>
         <span id="tmr" aria-label="ระยะเวลาจำลอง">${minutes}:${seconds}</span>
       </div>
       <div class="call call-stage" aria-label="ภาพประกอบห้องปรึกษาจำลอง">

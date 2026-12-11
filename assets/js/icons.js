@@ -3,6 +3,7 @@
   const groups = {
     'user-round': '👤',
     users: '👥',
+    'circle-minus': '⛔',
     monitor: '💻🖥',
     smartphone: '📱',
     phone: '📞☎',

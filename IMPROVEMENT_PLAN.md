@@ -55,7 +55,7 @@
 - Login → OTP → หน้าหลัก, การออกจากระบบ และกลับหน้าเลือกแพลตฟอร์มทำงานต่อเนื่องตามพฤติกรรมเดโมที่กำหนด
 - CSS ที่แยกแล้วรักษาหน้าตาเดิมทั้งจอกว้างและจอแคบ และ Mobile โหลดผ่าน iframe ได้
 - ตรวจ syntax และ asset paths หลังย้ายไฟล์ พร้อมตรวจ flow ในเบราว์เซอร์จริงก่อนถือว่าตรวจรับครบ
-- สถานะการตรวจล่าสุด: JavaScript syntax และ `git diff --check` ผ่านแล้ว ตรวจผ่าน Chrome จริงด้วย `scripts/check-browser.cjs` ครอบคลุม 19 entry points และ 20 หน้าจอ Mobile รวม flow หลักใน `BROWSER_CHECKS.md`; agent-browser ถูก Application Control บล็อก จึงใช้ Chrome ที่ติดตั้งผ่าน CDP แทน
+- สถานะการตรวจล่าสุด: JavaScript syntax และ `git diff --check` ผ่านแล้ว ตรวจผ่าน Chrome จริงด้วย `scripts/check-browser.cjs` ครอบคลุม 17 entry points และ 20 หน้าจอ Mobile รวม flow หลักใน `BROWSER_CHECKS.md`; agent-browser ถูก Application Control บล็อก จึงใช้ Chrome ที่ติดตั้งผ่าน CDP แทน
 
 ### 3. ปรับ semantics และ accessibility
 

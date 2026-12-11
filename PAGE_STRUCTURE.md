@@ -19,9 +19,8 @@ MindCare uses static HTML, CSS and JavaScript. No dependency installation or bui
 | sched.html | Calendar, appointments and queue |
 | clients.html | Client list |
 | detail.html?client=0 | Client details |
+| encounter.html | Search for a client by HN before opening a consultation note |
 | note.html?client=0 | Consultation notes |
-| assess.html | Assessments |
-| plan.html | Care plan |
 | msgs.html | Messages |
 | report.html | Reports |
 | room.html | Consultation room |
@@ -87,7 +86,7 @@ Run `python -m http.server 8000` from the repository root and open
 ## Validation performed
 
 See `BROWSER_CHECKS.md` for the manual checklist and the Chrome CDP check command.
-The script covers all 19 staff/admin entry points and 20 mobile screens, primary
+The script covers all 17 staff/admin entry points and 20 mobile screens, primary
 form and queue flows, local HTTP errors and JavaScript exceptions. It also checks
 input accessible names and selected mobile layouts. JavaScript syntax and
 `git diff --check` passed. This is not a full accessibility or production security audit.

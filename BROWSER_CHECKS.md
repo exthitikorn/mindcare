@@ -49,7 +49,7 @@ node scripts/check-browser.cjs
 สคริปต์ตรวจ Login/OTP, validation, Walk-in, คิวซ้ำ, เวลาชน/พัก/เต็ม,
 ลำดับสถานะ, เลื่อนนัด, ตัวกรอง, การเก็บ state, การ escape ข้อความ,
 เพิ่มผู้ใช้ Admin, Mobile booking, ลิงก์ด้วย Enter และ iframe
-พร้อมเปิด 19 entry points และ 20 หน้าจอ Mobile และตรวจชื่อช่องกรอก
+พร้อมเปิด 17 entry points และ 20 หน้าจอ Mobile และตรวจชื่อช่องกรอก
 รวมทั้งไม่มี JavaScript exception และไม่มี local HTTP error ระหว่าง flow ที่ตรวจ
 มีการตรวจความกว้างหน้า Login Mobile และหน้าหลัก Staff ที่ 390px
 
