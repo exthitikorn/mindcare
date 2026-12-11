@@ -28,8 +28,58 @@ const OF={home:'home',notif:'home',appts:'appts',detail:'appts',manage:'appts',b
 const NOBAR=['login','reg','call','otp'];
 let tm,ti;
 function saveMobileState(){try{sessionStorage.setItem(MOBILE_STATE_KEY,JSON.stringify(S))}catch{}}
-function go(s,r){if(r)S.stack=[s];else S.stack.push(s);saveMobileState();location.href=s+'.html'}
-function back(){const previous=S.stack.length>1?S.stack[S.stack.length-2]:'login';S.stack=S.stack.slice(0,-1);saveMobileState();location.href=previous+'.html'}
+const MOBILE_ROUTES=new Set(['login','reg','otp','home','notif','appts','detail','manage','book','device','wait','call','summary','care','mood','assess','lib','msgs','chat','profile']);
+const mobilePageLoads=new Map();
+let mobileHistoryDepth=0;
+function loadMobilePage(screen){
+  if(!MOBILE_ROUTES.has(screen))return Promise.reject(new Error('Unknown mobile screen'));
+  if(V[screen])return Promise.resolve();
+  if(!mobilePageLoads.has(screen))mobilePageLoads.set(screen,new Promise((resolve,reject)=>{
+    const script=document.createElement('script');
+    script.src=`pages/${screen}.js`;
+    script.onload=()=>V[screen]?resolve():reject(new Error('Mobile screen did not register'));
+    script.onerror=()=>reject(new Error('Mobile screen failed to load'));
+    document.body.append(script);
+  }));
+  return mobilePageLoads.get(screen);
+}
+function showMobilePage(screen){
+  document.body.dataset.mobilePage=screen;
+  render();
+}
+function go(screen,replace){
+  loadMobilePage(screen).then(()=>{
+    if(replace){S.stack=[screen];mobileHistoryDepth=0;history.replaceState({screen},'',`${screen}.html`)}
+    else{S.stack.push(screen);mobileHistoryDepth++;history.pushState({screen},'',`${screen}.html`)}
+    showMobilePage(screen);
+    saveMobileState();
+  }).catch(()=>toast('โหลดหน้าไม่สำเร็จ กรุณาลองอีกครั้ง'));
+}
+function back(){
+  if(S.stack.length>1&&mobileHistoryDepth>0){history.back();return}
+  if(S.stack.length>1){
+    const screen=S.stack[S.stack.length-2];
+    loadMobilePage(screen).then(()=>{
+      S.stack.pop();
+      history.replaceState({screen},'',`${screen}.html`);
+      showMobilePage(screen);
+      saveMobileState();
+    }).catch(()=>toast('โหลดหน้าไม่สำเร็จ กรุณาลองอีกครั้ง'));
+    return;
+  }
+  go('login',true);
+}
+history.replaceState({screen:MOBILE_CURRENT_PAGE},'',`${MOBILE_CURRENT_PAGE}.html`);
+window.addEventListener('popstate',event=>{
+  mobileHistoryDepth=Math.max(0,mobileHistoryDepth-1);
+  const screen=event.state?.screen||location.pathname.split('/').pop().replace(/\.html$/,'');
+  loadMobilePage(screen).then(()=>{
+    const previousIndex=S.stack.lastIndexOf(screen);
+    S.stack=previousIndex>=0?S.stack.slice(0,previousIndex+1):[screen];
+    showMobilePage(screen);
+    saveMobileState();
+  }).catch(()=>go('login',true));
+});
 function openChat(recipient){if(!['psychologist','coordination'].includes(recipient))return;S.chatRecipient=recipient;S.chat=S.chatThreads[recipient];go('chat')}
 function toast(t){const e=$('#toast');e.textContent=t;e.style.opacity=1;clearTimeout(tm);tm=setTimeout(()=>e.style.opacity=0,1800)}
 function cur(){return S.A.find(a=>a.id==S.cur)}
